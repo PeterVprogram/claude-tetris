@@ -45,3 +45,7 @@ Three files, no framework, no bundler:
 ### Skins
 
 `SKINS` (bloque `// ==== SKINS ====` al final de game.js) define `retro`, `neon`, `pastel`, `pixel`; cada una tiene `colors` (índices 1–8), `background`, `gridLine` y `drawBlock(context, x, y, colorIndex, size, alpha)`. El `drawBlock()` global delega en la skin activa (`currentSkin`). `applySkin(name)` aplica el cambio sin recargar (clase `skin-*` en `body`, `--canvas-bg`/`--grid-line` inline si la skin los define, y redibuja). Selector `#skin-select`; se guarda en `localStorage` bajo `tetris-skin` (el tema claro/oscuro sigue en `tetris-theme`).
+
+### High scores
+
+Code lives in the `// ==== RECORDS ====` block of `game.js`. `localStorage['tetris-records']` = `{ top: [{name, score, lines, combo, date}] (max 5, sorted), bestCombo, maxLines }`; corrupted JSON falls back to empty. `clearLines()` calls `recordClear(cleared)` (combo = consecutive locks that clear >= 1 line); `endGame()` calls `showGameOverRecords()`; `init()` is now triggered by the `#start-screen` "Jugar" button (`started` flag gates keyboard input, and keys are ignored while the name input is focused). Names are rendered with `textContent`, max 12 chars.
