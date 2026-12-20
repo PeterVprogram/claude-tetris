@@ -76,7 +76,12 @@ jobs:
                Reglas: 1 label de tipo (bug, enhancement, question o documentation),
                0 a 2 labels de área (gameplay, ui, performance) y exactamente 1 de prioridad.
 
-            2. `triage/diagnosis.md`: diagnóstico en español, con estas secciones:
+            2. `triage/diagnosis.md`: diagnóstico en español. IMPORTANTE: todo el contenido
+               debe estar en formato Markdown válido que GitHub (GitHub Flavored Markdown)
+               renderice correctamente: encabezados con `##`, listas con `-` o `1.`,
+               código en línea con `backticks`, bloques de código con ``` y lenguaje
+               (por ejemplo ```js), negritas con `**`, y tablas con `|` si hacen falta.
+               No uses HTML ni texto plano sin formato. Con estas secciones:
                ## Resumen
                ## Tipo y prioridad (con justificación breve)
                ## Causa probable
