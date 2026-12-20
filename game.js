@@ -223,7 +223,7 @@ function drawNext() {
 function endGame() {
   gameOver = true;
   cancelAnimationFrame(animId);
-  overlayTitle.textContent = 'GAME OVER';
+  overlayTitle.textContent = 'FIN DEL JUEGO';
   overlayScore.textContent = `Puntuación: ${score.toLocaleString()}`;
   overlay.classList.remove('hidden');
 }
@@ -312,11 +312,11 @@ function applyTheme(isLight) {
   if (isLight) {
     document.body.classList.add('light-mode');
     toggleIcon.textContent = '☀';
-    toggleLabel.textContent = 'DARK';
+    toggleLabel.textContent = 'OSCURO';
   } else {
     document.body.classList.remove('light-mode');
     toggleIcon.textContent = '☾';
-    toggleLabel.textContent = 'LIGHT';
+    toggleLabel.textContent = 'CLARO';
   }
 }
 
