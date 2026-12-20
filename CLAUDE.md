@@ -41,3 +41,7 @@ Three files, no framework, no bundler:
 ## Tunable constants (top of game.js)
 
 `COLS` (10), `ROWS` (20), `BLOCK` (30 px), `COLORS` (array indexed 1–7), `LINE_SCORES`. If you change `COLS`/`ROWS`/`BLOCK`, update the canvas `width`/`height` attributes in `index.html` to match (`COLS×BLOCK` and `ROWS×BLOCK`).
+
+### High scores
+
+Code lives in the `// ==== RECORDS ====` block of `game.js`. `localStorage['tetris-records']` = `{ top: [{name, score, lines, combo, date}] (max 5, sorted), bestCombo, maxLines }`; corrupted JSON falls back to empty. `clearLines()` calls `recordClear(cleared)` (combo = consecutive locks that clear >= 1 line); `endGame()` calls `showGameOverRecords()`; `init()` is now triggered by the `#start-screen` "Jugar" button (`started` flag gates keyboard input, and keys are ignored while the name input is focused). Names are rendered with `textContent`, max 12 chars.
