@@ -87,6 +87,25 @@
         <button id="play-btn">Jugar</button>
       </div>
     </div>
+
+    <div id="pause-menu" class="overlay hidden">
+      <div class="overlay-box pause-box">
+        <p class="pause-title">PAUSA</p>
+        <button id="pause-resume">Reanudar</button>
+        <button id="pause-restart">Reiniciar</button>
+        <button id="pause-controls-btn">Ver controles</button>
+        <ul id="pause-controls" class="hidden">
+          <li><kbd>←</kbd><kbd>→</kbd> mover</li>
+          <li><kbd>↑</kbd> / <kbd>X</kbd> rotar</li>
+          <li><kbd>↓</kbd> bajar</li>
+          <li><kbd>Espacio</kbd> caída</li>
+          <li><kbd>P</kbd> / <kbd>Esc</kbd> pausa</li>
+        </ul>
+        <label class="pause-level">Nivel inicial
+          <select id="start-level"></select>
+        </label>
+      </div>
+    </div>
   </div>
 
   <script src="game.js"></script>

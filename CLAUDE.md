@@ -38,6 +38,10 @@ Three files, no framework, no bundler:
 
 `init()` → `spawn()` → `requestAnimationFrame(loop)`. Each frame: accumulate dt → auto-drop or `lockPiece()` → `draw()`. `lockPiece()` = `merge()` + `clearLines()` + `spawn()`. If `spawn()` immediately collides → `endGame()`.
 
+### Pause menu
+
+`P` or `Esc` calls `togglePause()`, which shows `#pause-menu` (separate from `#overlay`, which is now game over only). Code lives in the `// ==== PAUSA ====` block of game.js: Reanudar, Reiniciar (`init()`), Ver controles (toggle), Nivel inicial (1-10, saved in `localStorage['tetris-start-level']`; `init()` uses it for `level`/`dropInterval`, and level-ups are `startLevel + floor(lines/10)`). On resume `dropAccum` is reset and game keys are ignored for 150 ms (`ignoreKeysUntil`).
+
 ## Tunable constants (top of game.js)
 
 `COLS` (10), `ROWS` (20), `BLOCK` (30 px), `COLORS` (array indexed 1–7), `LINE_SCORES`. If you change `COLS`/`ROWS`/`BLOCK`, update the canvas `width`/`height` attributes in `index.html` to match (`COLS×BLOCK` and `ROWS×BLOCK`).
