@@ -41,3 +41,7 @@ Three files, no framework, no bundler:
 ## Tunable constants (top of game.js)
 
 `COLS` (10), `ROWS` (20), `BLOCK` (30 px), `COLORS` (array indexed 1–7), `LINE_SCORES`. If you change `COLS`/`ROWS`/`BLOCK`, update the canvas `width`/`height` attributes in `index.html` to match (`COLS×BLOCK` and `ROWS×BLOCK`).
+
+### Skins
+
+`SKINS` (bloque `// ==== SKINS ====` al final de game.js) define `retro`, `neon`, `pastel`, `pixel`; cada una tiene `colors` (índices 1–8), `background`, `gridLine` y `drawBlock(context, x, y, colorIndex, size, alpha)`. El `drawBlock()` global delega en la skin activa (`currentSkin`). `applySkin(name)` aplica el cambio sin recargar (clase `skin-*` en `body`, `--canvas-bg`/`--grid-line` inline si la skin los define, y redibuja). Selector `#skin-select`; se guarda en `localStorage` bajo `tetris-skin` (el tema claro/oscuro sigue en `tetris-theme`).
