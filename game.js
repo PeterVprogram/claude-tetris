@@ -660,7 +660,7 @@ let currentSkin = 'retro';
 const skinSelect = document.getElementById('skin-select');
 
 function applySkin(name) {
-  if (!SKINS[name]) name = 'retro';
+  if (!Object.prototype.hasOwnProperty.call(SKINS, name)) name = 'retro';
   currentSkin = name;
   const skin = SKINS[name];
   for (const key in SKINS) document.body.classList.toggle('skin-' + key, key === name);
