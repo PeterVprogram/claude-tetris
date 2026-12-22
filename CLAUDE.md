@@ -38,6 +38,18 @@ Three files, no framework, no bundler:
 
 `init()` → `spawn()` → `requestAnimationFrame(loop)`. Each frame: accumulate dt → auto-drop or `lockPiece()` → `draw()`. `lockPiece()` = `merge()` + `clearLines()` + `spawn()`. If `spawn()` immediately collides → `endGame()`.
 
+### Pause menu
+
+`P` or `Esc` calls `togglePause()`, which shows `#pause-menu` (separate from `#overlay`, which is now game over only). Code lives in the `// ==== PAUSA ====` block of game.js: Reanudar, Reiniciar (`init()`), Ver controles (toggle), Nivel inicial (1-10, saved in `localStorage['tetris-start-level']`; `init()` uses it for `level`/`dropInterval`, and level-ups are `startLevel + floor(lines/10)`). On resume `dropAccum` is reset and game keys are ignored for 150 ms (`ignoreKeysUntil`).
+
 ## Tunable constants (top of game.js)
 
 `COLS` (10), `ROWS` (20), `BLOCK` (30 px), `COLORS` (array indexed 1–7), `LINE_SCORES`. If you change `COLS`/`ROWS`/`BLOCK`, update the canvas `width`/`height` attributes in `index.html` to match (`COLS×BLOCK` and `ROWS×BLOCK`).
+
+### Skins
+
+`SKINS` (bloque `// ==== SKINS ====` al final de game.js) define `retro`, `neon`, `pastel`, `pixel`; cada una tiene `colors` (índices 1–8), `background`, `gridLine` y `drawBlock(context, x, y, colorIndex, size, alpha)`. El `drawBlock()` global delega en la skin activa (`currentSkin`). `applySkin(name)` aplica el cambio sin recargar (clase `skin-*` en `body`, `--canvas-bg`/`--grid-line` inline si la skin los define, y redibuja). Selector `#skin-select`; se guarda en `localStorage` bajo `tetris-skin` (el tema claro/oscuro sigue en `tetris-theme`).
+
+### High scores
+
+Code lives in the `// ==== RECORDS ====` block of `game.js`. `localStorage['tetris-records']` = `{ top: [{name, score, lines, combo, date}] (max 5, sorted), bestCombo, maxLines }`; corrupted JSON falls back to empty. `clearLines()` calls `recordClear(cleared)` (combo = consecutive locks that clear >= 1 line); `endGame()` calls `showGameOverRecords()`; `init()` is now triggered by the `#start-screen` "Jugar" button (`started` flag gates keyboard input, and keys are ignored while the name input is focused). Names are rendered with `textContent`, max 12 chars.

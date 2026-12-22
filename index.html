@@ -35,6 +35,16 @@
           <canvas id="next-canvas" width="120" height="120"></canvas>
         </div>
 
+        <div class="panel-section">
+          <label class="label" for="skin-select">SKIN</label>
+          <select id="skin-select" class="skin-select">
+            <option value="retro">Retro</option>
+            <option value="neon">Neón</option>
+            <option value="pastel">Pastel</option>
+            <option value="pixel">Pixel art</option>
+          </select>
+        </div>
+
         <div class="panel-section controls">
           <span class="label">CONTROLES</span>
           <ul>
@@ -52,7 +62,48 @@
       <div class="overlay-box">
         <p id="overlay-title">FIN DEL JUEGO</p>
         <p id="overlay-score"></p>
+        <div id="gameover-records" class="records hidden">
+          <p id="new-record" class="new-record hidden">¡NUEVO RÉCORD!</p>
+          <form id="name-form" class="name-form hidden">
+            <input id="name-input" type="text" maxlength="12" placeholder="Tu nombre" autocomplete="off" />
+            <button type="submit" id="name-save-btn">Guardar</button>
+          </form>
+          <h2 class="records-title">MEJORES PUNTUACIONES</h2>
+          <ol id="overlay-records" class="records-list"></ol>
+          <p id="overlay-stats" class="records-stats"></p>
+          <button type="button" id="overlay-reset-btn" class="reset-btn">Borrar récords</button>
+        </div>
         <button id="restart-btn">Reiniciar</button>
+      </div>
+    </div>
+
+    <div id="start-screen" class="overlay">
+      <div class="overlay-box">
+        <p class="start-title">TETRIS</p>
+        <h2 class="records-title">MEJORES PUNTUACIONES</h2>
+        <ol id="start-records" class="records-list"></ol>
+        <p id="start-stats" class="records-stats"></p>
+        <button type="button" id="start-reset-btn" class="reset-btn">Borrar récords</button>
+        <button id="play-btn">Jugar</button>
+      </div>
+    </div>
+
+    <div id="pause-menu" class="overlay hidden">
+      <div class="overlay-box pause-box">
+        <p class="pause-title">PAUSA</p>
+        <button id="pause-resume">Reanudar</button>
+        <button id="pause-restart">Reiniciar</button>
+        <button id="pause-controls-btn">Ver controles</button>
+        <ul id="pause-controls" class="hidden">
+          <li><kbd>←</kbd><kbd>→</kbd> mover</li>
+          <li><kbd>↑</kbd> / <kbd>X</kbd> rotar</li>
+          <li><kbd>↓</kbd> bajar</li>
+          <li><kbd>Espacio</kbd> caída</li>
+          <li><kbd>P</kbd> / <kbd>Esc</kbd> pausa</li>
+        </ul>
+        <label class="pause-level">Nivel inicial
+          <select id="start-level"></select>
+        </label>
       </div>
     </div>
   </div>
